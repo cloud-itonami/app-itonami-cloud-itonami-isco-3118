@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-3118
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.technicaldraftingsupport.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-3118")
+  (:iri-base "https://itonami.cloud/ns/technical-drafting-support#")
+
+  (class :technical-drafting-support/TechnicalDrawing
+    (:extends [:kotoba/Resource])
+    (:implements [:technical-drafting-support/DomainGovernedArtifact])
+    (:primary-key :technical-drafting-support/entityId)
+    (:required [:technical-drafting-support/entityId :technical-drafting-support/drawingCode :technical-drafting-support/title :technical-drafting-support/revisionCount :technical-drafting-support/constructionReady :technical-drafting-support/lastModifiedAt])
+    (:invariant "An actor may only propose operations when its governor has gating enabled and the actor is active.")
+    (:meaning "proposing-agent"))
+
+  (class :technical-drafting-support/DrawingRevision
+    (:extends [:kotoba/Resource])
+    (:implements [:technical-drafting-support/DomainGovernedArtifact])
+    (:primary-key :technical-drafting-support/entityId)
+    (:required [:technical-drafting-support/entityId :technical-drafting-support/revisionLabel :technical-drafting-support/changeDescription :technical-drafting-support/governorApproved :technical-drafting-support/approvedAt])
+    (:invariant "No revision may be marked governorApproved without a corresponding governor decision recorded in the audit ledger.")
+    (:meaning "gating-authority"))
+
+  (class :technical-drafting-support/SpecificationNote
+    (:extends [:kotoba/Resource])
+    (:implements [:technical-drafting-support/DomainGovernedArtifact])
+    (:primary-key :technical-drafting-support/entityId)
+    (:required [:technical-drafting-support/entityId :technical-drafting-support/noteText :technical-drafting-support/severity :technical-drafting-support/resolved :technical-drafting-support/raisedAt])
+    (:invariant "A drawing cannot be marked constructionReady unless all its specification notes are resolved and its latest revision is governor-approved.")
+    (:meaning "domain-artefact"))
+
+  (class :technical-drafting-support/DraftingActor
+    (:extends [:kotoba/Resource])
+    (:implements [:technical-drafting-support/DomainGovernedArtifact])
+    (:primary-key :technical-drafting-support/entityId)
+    (:required [:technical-drafting-support/entityId :technical-drafting-support/actorLabel :technical-drafting-support/active :technical-drafting-support/lastHeartbeat :technical-drafting-support/operationsProposed])
+    (:invariant "Once recorded, an audit ledger entry is immutable and its payloadHash must match the stored payload.")
+    (:meaning "immutable-record"))
+
+  (class :technical-drafting-support/DraftingGovernor
+    (:extends [:kotoba/Resource])
+    (:implements [:technical-drafting-support/DomainGovernedArtifact])
+    (:primary-key :technical-drafting-support/entityId)
+    (:required [:technical-drafting-support/entityId :technical-drafting-support/governorLabel :technical-drafting-support/gatingEnabled :technical-drafting-support/decisionsRecorded :technical-drafting-support/lastDecisionAt])
+    (:invariant "A specification note with severity discrepancy must be resolved before its parent drawing can be certified construction-ready.")
+    (:meaning "discrepancy-flag"))
+
+  (class :technical-drafting-support/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:technical-drafting-support/DomainGovernedArtifact])
+    (:primary-key :technical-drafting-support/entityId)
+    (:required [:technical-drafting-support/entityId :technical-drafting-support/eventCode :technical-drafting-support/payloadHash :technical-drafting-support/immutable :technical-drafting-support/recordedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable audit record in the drafting ledger capturing state transitions and governance decisions."))
+
+  (relation :technical-drafting-support/drawingHasRevision
+    (:from :technical-drafting-support/TechnicalDrawing)
+    (:to :technical-drafting-support/DrawingRevision)
+    (:foreign-key :technical-drafting-support/entityId))
+
+  (relation :technical-drafting-support/drawingHasSpecificationNote
+    (:from :technical-drafting-support/TechnicalDrawing)
+    (:to :technical-drafting-support/SpecificationNote)
+    (:foreign-key :technical-drafting-support/entityId))
+
+  (relation :technical-drafting-support/actorProposedOperation
+    (:from :technical-drafting-support/DraftingActor)
+    (:to :technical-drafting-support/DrawingRevision)
+    (:foreign-key :technical-drafting-support/entityId))
+
+  (relation :technical-drafting-support/governorGatesActor
+    (:from :technical-drafting-support/DraftingGovernor)
+    (:to :technical-drafting-support/DraftingActor)
+    (:foreign-key :technical-drafting-support/entityId))
+
+  (relation :technical-drafting-support/ledgerRecordsGovernorDecision
+    (:from :technical-drafting-support/DraftingGovernor)
+    (:to :technical-drafting-support/AuditLedgerEntry)
+    (:foreign-key :technical-drafting-support/entityId))
+
+  (action :technical-drafting-support/propose-drawing-revision
+    (:target :technical-drafting-support/DrawingRevision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "The drafting actor proposes a new revision for a technical drawing, pending governor approval."))
+
+  (action :technical-drafting-support/approve-revision
+    (:target :technical-drafting-support/DrawingRevision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "The Technical Drafting Governor approves a proposed drawing revision."))
+
+  (action :technical-drafting-support/flag-specification-discrepancy
+    (:target :technical-drafting-support/SpecificationNote)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "The drafting robot raises a specification discrepancy note against a drawing."))
+
+  (action :technical-drafting-support/certify-construction-ready
+    (:target :technical-drafting-support/TechnicalDrawing)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a technical drawing as construction-ready, reserved for licensed designer certification."))
+
+  (action :technical-drafting-support/record-audit-entry
+    (:target :technical-drafting-support/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable entry to the drafting audit ledger."))
+
+)
