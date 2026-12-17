@@ -1,42 +1,34 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-311-v1",
   "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco3118",
-  "ontologySha256": "b17390b521d8e5bf087781acf27e9afab3ccaf77d64b27cb30db060409c3f264",
-  "ontologyMetadataSha256": "c0b8e201c46869d65b4438162ac1c0668c8797505ffd40ca7684b2f7628afdf0",
-  "sdkTreeSha256": "ec09d6c055fb7668e2af2a91197f81e2272cd58eb24e4bffbbb38215bf447b5b",
-  "fileCount": 19,
+  "ontologySha256": "dcf2ce428abac944e478a40d62572b221f22d145601ef6b69214ad43fab45629",
+  "ontologyMetadataSha256": "53065a976f4f2eca37db6d70a3906f6fb920bcb13d082e699bd4254a0610b800",
+  "sdkTreeSha256": "d2bb37ce90ea020d246dc0b87b1ce0edcf7a1b1c6467332ee754d841b8e57727",
+  "fileCount": 17,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
-      "sha256": "d5e67b87a6ead8eee6611855eb41231ec8b488d5b8ecc39fbae6d88705468d92"
+      "sha256": "7a23beceb4924c39eb42b8380b8a5e7bb26376eb90ebef1919302e990e798c2b"
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "f9b8ae0cb3fe1620b1ac1ebe15e6b470e9f1c820da9f6d50d8d95bfdb746e935"
+      "sha256": "921cd80713412cf7a9521e07904e3c881373767915c436b4f14147461ed87428"
     },
     {
       "path": "sdk/ontology/actions.ts",
-      "sha256": "10a1f676c83039c4cc57675c72ae80ceb986bc02af53a458d4f419f881431bdd"
+      "sha256": "086a4b07bcb80a462cb8cf34ac93f890d7179780e6a469707329754b1a516aef"
     },
     {
-      "path": "sdk/ontology/actions/approveRevision.ts",
-      "sha256": "a411ce9fa62d40d31f2fa5a962431b27a5d77256c45255a4eefe1c2178144b52"
+      "path": "sdk/ontology/actions/confirmTaxonomyScheme.ts",
+      "sha256": "59bd215abb6ed8515f906ad9663df65cb3b860be7e7fef212bc9627984d2519b"
     },
     {
-      "path": "sdk/ontology/actions/certifyConstructionReady.ts",
-      "sha256": "4021a2818d529d5c240ac9c778e37b9fed7a5b0d8d832a18303e09b483ccd61a"
+      "path": "sdk/ontology/actions/recordCrosswalkEdge.ts",
+      "sha256": "128e808d05f6b673d01a9468cdfb1167918bd8e347d883ca5b3eeb239fe093ae"
     },
     {
-      "path": "sdk/ontology/actions/flagSpecificationDiscrepancy.ts",
-      "sha256": "bd972c22874487301155c88bcb1193581e87403378ba239138bd760fb7610b33"
-    },
-    {
-      "path": "sdk/ontology/actions/proposeDrawingRevision.ts",
-      "sha256": "e725f6360a77041c0983da17c6211465c49b324431b2bf33cccd781c7c9bc7ee"
-    },
-    {
-      "path": "sdk/ontology/actions/recordAuditEntry.ts",
-      "sha256": "e37bf6ca003f3de402e0857a00e86f1f1df23132e70f34b0a0eeab6532d488dd"
+      "path": "sdk/ontology/actions/registerConceptNode.ts",
+      "sha256": "8c048a690180744e07490c0167ca374aea44afc03a66928592145667e9880eee"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -48,35 +40,35 @@
     },
     {
       "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
-      "sha256": "d3b1cc83d8e5969ce7b55e12d97657318114cca8a8d3235b980dd9603bf35564"
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "a8df407c450ecc5deb5b526a5d5d2c9b5b5d550eb4a5a1081ec1babba22c6fa4"
+      "sha256": "12ae5d6efa2a02a1af84bcadd5dc894d01fbd474be566d29a1aeaa0929f832b0"
     },
     {
-      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
-      "sha256": "9e5f2330698a34e9ed13cb207c57f859847d5c5c54179d1ed8d447cd748ecaa2"
+      "path": "sdk/ontology/objects/BunruiTaikeiScheme.ts",
+      "sha256": "56bffaa7dc85372aef5350c6c24a6c8ec5756c33690505676eff33479b9aca35"
     },
     {
-      "path": "sdk/ontology/objects/DraftingActor.ts",
-      "sha256": "810eab9b72ecefd666e57c939d5014b799e760394c8033539850d52755fa04b4"
+      "path": "sdk/ontology/objects/Isco3118ConceptNode.ts",
+      "sha256": "dc362b7016a6a1763d3a4d900b001712917c4b124086bca28f2fdef0786b1592"
     },
     {
-      "path": "sdk/ontology/objects/DraftingGovernor.ts",
-      "sha256": "55e70b80d474409593a9ca18499a95f202d8db99f9aa595d33505977fa90671d"
+      "path": "sdk/ontology/objects/Isco3118CrosswalkEdge.ts",
+      "sha256": "4b3e8ba0ed9171ffb2df3c01be98563854893be9a857e29c50c5c02f45c2744d"
     },
     {
-      "path": "sdk/ontology/objects/DrawingRevision.ts",
-      "sha256": "b9c01479fa940808a3d93acdfe78a336d617465222b133aed61fd3f5723e3957"
+      "path": "sdk/ontology/objects/Isco3118Receipt.ts",
+      "sha256": "0ce08d4288797344d32468774832ae6105912354284b738d6a0e185e9e3ef1f2"
     },
     {
-      "path": "sdk/ontology/objects/SpecificationNote.ts",
-      "sha256": "8c1f43cc30cffaf20d1450326e82ac776803748f904a626245e471134c583b13"
+      "path": "sdk/ontology/objects/Isco3118SchemeEntry.ts",
+      "sha256": "5d1d1559126e7dbd6b67b045a63eb2a427cad3eca939da49582f2a5536ac0519"
     },
     {
-      "path": "sdk/ontology/objects/TechnicalDrawing.ts",
-      "sha256": "aece646fbe35f63bef72f06da862bc6154cf94822bda8894e03d2d0a239c7442"
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "46aed841457d75d896395f8dad098ebed27cf436fe25f5f10e2fff2ca60aa820"
     },
     {
       "path": "sdk/ontology/queries.ts",
