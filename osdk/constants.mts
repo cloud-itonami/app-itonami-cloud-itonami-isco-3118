@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isco-3118" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-311-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.technicaldraftingsupport" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isco3118" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsco3118" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Technical Drafting Support Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Governed ontology for ISCO-08 3118 technical drafting practice, modelling drawing artefacts, revisions, specification notes, and governor-gated actor operations under a robotics-first design." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/technical-drafting-support-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISCO-3118 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISCO-3118: cloud-itonami-isco-3118" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ShokugyoGyoseiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isco3118ToRepositoryAnchor",
+    "fromObject": "Isco3118SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isco3118ToCanonicalParent",
+    "fromObject": "Isco3118SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 7 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isco-3118-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "TechnicalDrawing": "entityId",
-  "DrawingRevision": "entityId",
-  "SpecificationNote": "entityId",
-  "DraftingActor": "entityId",
-  "DraftingGovernor": "entityId",
-  "AuditLedgerEntry": "entityId"
+  "Isco3118SchemeEntry": "schemeEntryId",
+  "Isco3118ConceptNode": "conceptNodeId",
+  "Isco3118CrosswalkEdge": "crosswalkEdgeId",
+  "Isco3118Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "propose-drawing-revision": {
-    "objectType": "DrawingRevision",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isco3118SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "approve-revision": {
-    "objectType": "DrawingRevision",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Isco3118ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "flag-specification-discrepancy": {
-    "objectType": "SpecificationNote",
-    "primaryKey": "entityId"
-  },
-  "certify-construction-ready": {
-    "objectType": "TechnicalDrawing",
-    "primaryKey": "entityId"
-  },
-  "record-audit-entry": {
-    "objectType": "AuditLedgerEntry",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Isco3118CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
